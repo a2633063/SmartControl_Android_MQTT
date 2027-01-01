@@ -2,6 +2,7 @@ package com.zyc.zcontrol.deviceItem.tc1;
 
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -158,6 +159,12 @@ public class TC1Fragment extends DeviceFragment {
         super.onCreateView(inflater, container, savedInstanceState);
 
         return view;
+    }
+
+    @Override
+    public void onDestroyView() {
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroyView();
     }
 
 
@@ -340,8 +347,10 @@ public class TC1Fragment extends DeviceFragment {
     //endregion
 
     void Send(String message) {
-        boolean udp = getActivity().getSharedPreferences("Setting_" + device.getMac(), 0).getBoolean("always_UDP", false);
-        boolean oldProtocol = getActivity().getSharedPreferences("Setting_" + device.getMac(), 0).getBoolean("old_protocol", false);
+        Context context = getActivity();
+        if (device == null || context == null || !isAdded()) return;
+        boolean udp = context.getSharedPreferences("Setting_" + device.getMac(), 0).getBoolean("always_UDP", false);
+        boolean oldProtocol = context.getSharedPreferences("Setting_" + device.getMac(), 0).getBoolean("old_protocol", false);
 
         String topic = null;
         if (!udp) {
